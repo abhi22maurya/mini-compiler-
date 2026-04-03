@@ -1,0 +1,19 @@
+// 1. Strings
+let msg: string = "Hello";
+let target: string = "World";
+let combined: string = msg + " " + target + "!";
+print(combined);
+
+// 2. Arrays
+let arr: int[] = [10, 20, 30];
+print(arr[0]); // 10
+arr[1] = 99;
+print(arr[1]); // 99
+
+// 3. Constant Folding Optimizer
+let x: int = 5 * 10 * 2; // Should fold to 100 at compile time
+print(x);
+
+// 4. Advanced Error Reporting
+let a: string = "100";
+print(a);

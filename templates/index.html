@@ -1,0 +1,74 @@
+<!DOCTYPE বিদ্যা>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Compiler Visualizer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="glass-panel">
+            <div class="logo">
+                <div class="logo-orb"></div>
+                <h1>Nova Compiler Dashboard</h1>
+            </div>
+            <button id="runBtn" class="btn-primary">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                Compile & Run
+            </button>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="workspace">
+            <!-- Left Column: Code Editor -->
+            <div class="col glass-panel" style="flex: 1.5;">
+                <div class="panel-header">
+                    <h2>Source Code <span class="badge">.nv</span></h2>
+                </div>
+                <textarea id="editor" spellcheck="false">// 1. Strings
+let msg: string = "Hello";
+let target: string = "Nova";
+print(msg + " " + target + "!");
+
+// 2. Arrays
+let arr: int[] = [10, 20, 30];
+arr[1] = 99;
+print(arr[1]);
+
+// 3. Constant Folding Optimizer
+let x: int = 5 * 10 * 2;
+print(x);</textarea>
+            </div>
+
+            <!-- Middle Column: Pipeline Vis -->
+            <div class="col" style="flex: 1; display:flex; flex-direction:column; gap:20px;">
+                <div class="glass-panel pipeline-panel">
+                    <div class="panel-header"><h2>1. Lexer Tokens</h2></div>
+                    <div id="tokens-view" class="code-view"></div>
+                </div>
+                
+                <div class="glass-panel pipeline-panel">
+                    <div class="panel-header"><h2>2. VM Bytecode</h2></div>
+                    <div id="bytecode-view" class="code-view"></div>
+                </div>
+            </div>
+
+            <!-- Right Column: Console -->
+            <div class="col glass-panel" style="flex: 1.2;">
+                <div class="panel-header">
+                    <h2>Execution Console</h2>
+                    <div class="status-indicator" id="status-indicator">Idle</div>
+                </div>
+                <div class="terminal-shell" id="console">
+                    Welcome to the Nova Engine. Press "Compile & Run".
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="/static/app.js"></script>
+</body>
+</html>

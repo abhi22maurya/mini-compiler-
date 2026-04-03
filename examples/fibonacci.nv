@@ -1,0 +1,29 @@
+// Function to calculate fibonacci recursively
+fn fib(n: int): int {
+    if (n <= 1) {
+        return n;
+    }
+    return fib(n - 1) + fib(n - 2);
+}
+
+let num: int = 10;
+print(fib(num));
+
+// Simple while loop
+let i: int = 0;
+while (i < 5) {
+    let result: int = i * 2;
+    print(result);
+    let i: int = i + 1; // Testing block scoping/reassignment
+}
+
+// Variables and types
+let a: int = 10;
+let b: float = 3.5;
+let is_true: bool = true;
+
+if (is_true) {
+    print(a);
+} else {
+    print(b);
+}
